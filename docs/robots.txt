@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nourddinak.github.io/DevToggle/sitemap.xml

@@ -1,258 +1,642 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevToggle | Secure Android Quick Settings & Developer Options Manager</title>
-    
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="DevToggle | Secure Android Quick Settings & Developer Options Manager">
-    <meta name="description" content="Supercharge your Android Quick Settings. Securely and instantly toggle Developer Options, ADB USB Debugging, and Wireless Debugging without root using Shizuku.">
-    <meta name="keywords" content="Android, DevToggle, Developer Options, Shizuku, Quick Settings, USB Debugging, Wireless Debugging, ADB, Android Developer Tools, secure settings manager, no root">
-    <meta name="author" content="DevToggle Contributors">
-    <meta name="theme-color" content="#000000">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevToggle 2.0 — One-Tap Android Developer Options, USB &amp; Wireless Debugging</title>
+<meta name="description" content="Toggle Android Developer Options, USB Debugging, and Wireless Debugging independently in one tap from Quick Settings, your Home widget, or the app. Permanent Shizuku/ADB setup, 80 languages, free, open-source, no root.">
+<meta name="keywords" content="DevToggle, Android Developer Options toggle, USB Debugging Quick Settings tile, Wireless Debugging tile, hide Developer Options Android, Shizuku WRITE_SECURE_SETTINGS, Android developer widget, ADB quick tile">
+<meta name="author" content="nourddinak">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://nourddinak.github.io/DevToggle/">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevToggle">
+<meta property="og:title" content="DevToggle 2.0 — One-Tap Developer Options, USB &amp; Wireless Debugging">
+<meta property="og:description" content="Independent one-tap switches in Quick Settings, Home widget, and app. 80 languages. Free, open-source, no root.">
+<meta property="og:url" content="https://nourddinak.github.io/DevToggle/">
+<meta property="og:image" content="https://nourddinak.github.io/DevToggle/assets/app_mockup.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DevToggle 2.0 — One-Tap Developer Options, USB &amp; Wireless Debugging">
+<meta name="twitter:description" content="Flip Developer Options, USB Debugging, and Wireless Debugging independently in one tap. 80 languages, no root, MIT open-source.">
+<meta name="twitter:image" content="https://nourddinak.github.io/DevToggle/assets/app_mockup.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DevToggle",
+ "description":"Open-source Android utility that toggles Developer Options, USB Debugging, and Wireless Debugging independently from Quick Settings tiles, a Home screen widget, or inside the app.",
+ "applicationCategory":"DeveloperApplication","operatingSystem":"Android 8.0+","softwareVersion":"2.0.0",
+ "url":"https://nourddinak.github.io/DevToggle/",
+ "downloadUrl":"https://github.com/nourddinak/DevToggle/releases/latest/download/DevToggle.apk",
+ "image":"https://nourddinak.github.io/DevToggle/assets/logo.png",
+ "inLanguage":["en","ru","ar","es","es-MX","fr","fr-CA","de","pt-BR","pt-PT","zh-CN","zh-TW","zh-HK","ja","ko","hi","it","tr","nl","pl","uk","id","vi","th","fa","ur","bn","he","el","cs","ro","hu","sv","da","fi","nb","sk","bg","sr","hr","sl","lt","lv","et","ca","eu","gl","is","ga","cy","sq","mk","bs","be","mt","ms","tl","ta","te","mr","gu","kn","ml","pa","ne","si","my","km","lo","ka","hy","az","kk","uz","mn","sw","am","af","zu","ps"],
+ "author":{"@type":"Person","name":"nourddinak","url":"https://github.com/nourddinak"},
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Does DevToggle require root access?","acceptedAnswer":{"@type":"Answer","text":"No. Grant WRITE_SECURE_SETTINGS once via Shizuku or a single ADB command, and DevToggle switches settings natively without root."}},
+ {"@type":"Question","name":"Does Shizuku need to stay running after setup?","acceptedAnswer":{"@type":"Answer","text":"No. Once WRITE_SECURE_SETTINGS is granted, Android keeps that permission permanently across reboots."}},
+ {"@type":"Question","name":"Does turning off Developer Options turn off USB or Wireless Debugging?","acceptedAnswer":{"@type":"Answer","text":"No. Every switch in DevToggle 2.0 is completely independent."}},
+ {"@type":"Question","name":"How many languages does DevToggle support?","acceptedAnswer":{"@type":"Answer","text":"DevToggle 2.0 includes 80 built-in languages with a searchable in-app picker and full RTL support."}}]}
+</script>
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f5f8fd; --card:#ffffff; --ink:#0b1b33; --ink2:#43546e; --muted:#7486a0; --line:#e5ebf4;
+  --brand:#1E5AA8; --brand2:#2563EB; --sky:#e8f1ff; --good:#16a34a; --goodbg:#e6f7ee; --gold:#f59e0b; --goldbg:#fffbeb; --goldline:#fcd34d;
+  --navbg:rgba(255,255,255,.85); --phone:#0b1324;
+  --shadow:0 1px 2px rgba(11,27,51,.04),0 12px 40px -12px rgba(37,99,235,.18);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--brand2);text-decoration:none}
+svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:16px;font-weight:700;font-size:16px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:linear-gradient(135deg,#2563EB,#1E40AF);color:#fff;border:0;box-shadow:0 12px 30px -8px rgba(37,99,235,.6)}
+.btn.light{background:var(--card);color:var(--ink)}
+.btn.light:hover{box-shadow:var(--shadow)}
+.btn.star{background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#78350f;border:2px solid var(--goldline);box-shadow:0 12px 30px -10px rgba(245,158,11,.42);font-size:16.5px;padding:15px 26px}
+.btn.star:hover{background:linear-gradient(135deg,#fef3c7,#fde68a);box-shadow:0 16px 34px -8px rgba(245,158,11,.58)}
+.btn.star svg{color:#d97706;width:22px;height:22px}
+.btn.sm{padding:9px 15px;font-size:14px;border-radius:12px}
+.star-count{padding:3px 10px;border-radius:99px;background:#fff;font-size:13.5px;font-weight:800;color:#92400e;border:1px solid var(--goldline)}
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://nourddinak.github.io/DevToggle/">
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:var(--navbg);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink)}
+.logo img{width:34px;height:34px;border-radius:9px}
+.nav nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px;font-weight:600}
+.nav nav a{color:var(--ink2)} .nav nav a:hover{color:var(--ink)}
+.nav .actions{display:flex;align-items:center;gap:10px}
+.lang-sel{appearance:none;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:600 13.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://nourddinak.github.io/DevToggle/">
-    <meta property="og:title" content="DevToggle | Secure Android Quick Settings & Developer Options Manager">
-    <meta property="og:description" content="Securely and instantly toggle Developer Options, ADB USB Debugging, and Wireless Debugging directly from your notification shade.">
-    <meta property="og:image" content="https://nourddinak.github.io/DevToggle/assets/app_mockup.png">
+/* hero */
+.hero{position:relative;padding:68px 0 56px}
+.hero::before{content:"";position:absolute;inset:-200px -20% auto;height:760px;z-index:-1;
+  background:radial-gradient(620px 380px at 75% 35%,rgba(37,99,235,.16),transparent 70%),radial-gradient(500px 300px at 15% 10%,rgba(245,158,11,.11),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2);box-shadow:var(--shadow)}
+.chip b{background:var(--goodbg);color:var(--good);padding:2px 9px;border-radius:99px;font-size:12px}
+h1{font-size:clamp(40px,5.8vw,70px);line-height:1.03;letter-spacing:-.035em;margin:22px 0 18px;font-weight:900}
+.grad{background:linear-gradient(90deg,var(--brand2),var(--brand) 60%,#0f2f63);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19.5px;color:var(--ink2);max-width:560px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;color:var(--muted);font-size:14px;font-weight:600}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:var(--good)}
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://nourddinak.github.io/DevToggle/">
-    <meta property="twitter:title" content="DevToggle | Secure Android Quick Settings & Developer Options Manager">
-    <meta property="twitter:description" content="Securely and instantly toggle Developer Options, ADB USB Debugging, and Wireless Debugging directly from your notification shade.">
-    <meta property="twitter:image" content="https://nourddinak.github.io/DevToggle/assets/app_mockup.png">
+/* phone mock (mirrors DevToggle 2.0) */
+.stage{position:relative;display:grid;place-items:center;min-height:600px}
+.waves{position:absolute;width:540px;height:540px;max-width:120%;pointer-events:none}
+.phone{position:relative;width:302px;border-radius:46px;background:#090d16;padding:11px;box-shadow:0 40px 80px -28px rgba(11,27,51,.55)}
+.screen{border-radius:37px;background:#000000;color:#f2f4f8;overflow:hidden;padding:40px 16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid #1f2430}
+.notch{position:absolute;top:20px;left:50%;width:82px;height:20px;margin-left:-41px;background:#090d16;border-radius:99px;z-index:3}
+.s-top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:#fff}
+.s-top i{margin-inline-start:auto;display:flex;gap:10px;color:#9aa3b2} .s-top i svg{width:17px;height:17px}
+.s-ring{position:relative;width:138px;height:138px;margin:2px auto 0}
+.s-ring svg{width:138px;height:138px}
+.s-ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.s-ring .in b{display:block;font-size:22px;color:#22c55e} .s-ring .in span{font-size:11.5px;color:#9aa3b2}
+.s-chips{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.pill{font-size:10.5px;font-weight:700;padding:2.5px 9px;border-radius:99px;background:rgba(34,197,94,.16);color:#22c55e}
+.s-power{height:40px;border-radius:99px;background:#111113;border:1px solid #222226;color:#f2f4f8;font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;user-select:none}
+.s-panel{background:#111113;border-radius:18px;padding:8px 11px;display:flex;flex-direction:column;gap:7px}
+.s-row{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;padding:3px 0}
+.s-ico{width:30px;height:30px;border-radius:50%;background:rgba(34,197,94,.15);display:grid;place-items:center;color:#22c55e;flex:none;transition:.2s}
+.s-row.off .s-ico{background:rgba(154,163,178,.14);color:#9aa3b2}
+.s-ico svg{width:16px;height:16px}
+.s-row b{font-size:12.5px;font-weight:600;color:#f2f4f8;flex:1}
+.sw{width:36px;height:20px;border-radius:99px;background:#5b9bff;position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#001a44;transition:.2s}
+.s-row.off .sw{background:#26262c}
+.s-row.off .sw::after{left:2px;background:#9aa3b2}
+.s-mini{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.s-mini div{background:#111113;border-radius:15px;padding:9px 10px;display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#f2f4f8}
+.s-mini span{width:24px;height:24px;border-radius:50%;background:rgba(91,155,255,.16);color:#5b9bff;display:grid;place-items:center;flex:none}
+.s-mini span svg{width:13px;height:13px}
+.float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.float svg{width:18px;height:18px}
+.f1{left:-14px;top:110px;color:var(--good)} .f2{right:-26px;bottom:42px;color:var(--brand2)}
 
-    <!-- Apple Touch Icon -->
-    <link rel="apple-touch-icon" href="assets/logo.png">
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+.stat{padding:26px 22px;text-align:center;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted);font-weight:600}
 
-    <!-- JSON-LD Structured Data for SoftwareApplication -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "DevToggle",
-      "operatingSystem": "Android",
-      "applicationCategory": "DeveloperApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "DevToggle is a power-user tool for Android developers. It securely leverages Shizuku to allow instant toggling of Developer Options, USB Debugging, and Wireless Debugging directly from the native Android Quick Settings shade.",
-      "image": "https://nourddinak.github.io/DevToggle/assets/logo.png",
-      "author": {
-        "@type": "Organization",
-        "name": "DevToggle Contributors"
-      }
-    }
-    </script>
-    
-    <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="assets/logo.png">
+/* sections */
+section{padding:96px 0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand2)}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 14px;font-weight:800}
+.sub{font-size:18px;color:var(--ink2);max-width:650px;margin:0 0 46px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.bar-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--ink2)}
+.tag-pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.tag-pill.old{background:#fef2f2;color:#dc2626} .tag-pill.new{background:var(--goodbg);color:var(--good)}
+.big{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:18px 0 6px}
+.big small{font-size:20px;font-weight:700;color:var(--muted);letter-spacing:0}
+.note{font-size:15px;color:var(--ink2);margin-top:12px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feat.wide{grid-column:span 2}
+.feat.hl{background:linear-gradient(160deg,var(--sky),var(--card) 70%)}
+.f-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--sky);color:var(--brand2)}
+.f-ico svg{width:26px;height:26px}
+.feat h3{font-size:19px;margin:18px 0 6px;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--ink2);font-size:15.5px}
+.langmini{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+.langmini span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);background:var(--bg);font-weight:600}
+
+/* star spotlight */
+.star-banner{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 55%,#fde68a 100%);border:2px solid var(--goldline);border-radius:30px;padding:42px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:0 20px 50px -20px rgba(245,158,11,.35)}
+.star-banner h3{margin:0 0 6px;font-size:28px;font-weight:900;color:#78350f;letter-spacing:-.02em}
+.star-banner p{margin:0;color:#92400e;font-size:16.5px;max-width:560px}
+.star-banner .btn.star-solid{background:#b45309;color:#fff;border:0;padding:16px 30px;font-size:17px;border-radius:16px;box-shadow:0 12px 26px -8px rgba(180,83,9,.6)}
+.star-banner .btn.star-solid:hover{background:#92400e}
+.star-banner .btn.star-solid .star-count{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* how */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.flow-line{position:absolute;top:34px;left:16%;right:16%;height:2px;background:var(--line);z-index:0}
+.flow-line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--brand2),var(--good));transform-origin:left;transform:scaleX(0)}
+.step{position:relative;z-index:1;text-align:center;padding:0 10px}
+.num{width:68px;height:68px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--brand2);position:relative}
+.num em{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--brand2);color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+.num svg{width:30px;height:30px}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--ink2);font-size:15.5px}
+
+/* 80 langs */
+.lang-search{max-width:440px;margin:0 auto 28px;position:relative}
+.lang-search input{width:100%;padding:13px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:500 15.5px Inter,sans-serif;color:var(--ink);box-shadow:var(--shadow);outline:none}
+.lang-search input:focus{border-color:var(--brand2)}
+.langs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:1040px;margin:0 auto}
+.langs span{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.langs span small{color:var(--muted);font-weight:500;font-size:12.5px}
+
+/* faq */
+.faq{max-width:800px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;height:22px;flex:none;color:var(--muted);transition:transform .25s}
+details[open] summary svg{transform:rotate(45deg);color:var(--brand2)}
+details p{margin:10px 0 0;color:var(--ink2)}
+code{background:var(--bg2);padding:2px 7px;border-radius:6px;font-size:.9em}
+
+/* final */
+.final{position:relative;overflow:hidden;border-radius:36px;padding:72px 28px;text-align:center;color:#fff;background:linear-gradient(135deg,#2563EB,#1E40AF 58%,#0f2963)}
+.final h2{color:#fff}.final .sub{color:#dbeafe;margin-bottom:32px}
+.final .btn.light{border:0;background:#fff;color:#0b1b33}
+.final .rings{position:absolute;inset:0;pointer-events:none;opacity:.22}
+.final .cta{justify-content:center;position:relative}
+.final small{display:block;margin-top:18px;color:#bfdbfe;font-size:14px;position:relative}
+
+footer{padding:56px 0 36px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:96px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.fcols h4{margin:0 0 12px;color:var(--ink);font-size:14px}
+.fcols a{display:block;color:var(--ink2);padding:3px 0} .fcols a:hover{color:var(--brand2)}
+.fcols p{margin:12px 0 0;max-width:280px}
+.fbottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  .bento{grid-template-columns:1fr 1fr}.feat.wide{grid-column:span 2}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.stage{min-height:600px;overflow:hidden;margin:0 -22px}
+  .waves{width:100%}.f1{left:12px;top:54px}.f2{right:12px;bottom:44px}
+  .flow,.compare{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-inline-start:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow-line{display:none}
+  .nav nav{display:none}.nav .actions{margin-inline-start:auto}
+  section{padding:72px 0}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr}.feat.wide{grid-column:auto}
+  .nav .hide-sm{display:none}
+  .fcols{grid-template-columns:1fr}
+  .star-banner{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-    
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
 
-    <nav class="navbar">
-        <div class="nav-content">
-            <div class="brand">
-                <img src="assets/logo.png" alt="DevToggle Logo" class="brand-logo">
-                <span class="brand-name">DevToggle</span>
-            </div>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How it Works</a>
-                <a href="#faq">FAQ</a>
-                <a href="https://github.com/nourddinak/DevToggle" class="nav-btn" target="_blank">GitHub</a>
-            </div>
-        </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3L19 5"/><path d="M21 3l-3 1 2 2Z"/><path d="M9.26 7.68L5 12l2 5"/><path d="M10 14l5 2 3.5-3.5"/><path d="M18 12l1-1 1 1-1 1Z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6l-8.4 8.4a2.1 2.1 0 0 1-3-3L18 9.6"/><path d="M14.7 6.3L13.4 5A4 4 0 0 0 7.8 10.6L3 15.4a2.1 2.1 0 0 0 3 3l4.8-4.8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 6 6.6.95-4.78 4.66 1.13 6.59L12 17.5l-5.85 3.1 1.13-6.59L2.5 9.35l6.6-.95z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/logo.png" alt="DevToggle logo" width="34" height="34">DevToggle</a>
+    <nav aria-label="Sections">
+      <a href="#why" data-i18n="nav_why">Why</a>
+      <a href="#features" data-i18n="nav_feat">Features</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#languages" data-i18n="nav_lang">80 Languages</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <div class="actions">
+      <select class="lang-sel" id="pageLang" aria-label="Website language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="zh">简体中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="tr">Türkçe</option>
+        <option value="hi">हिन्दी</option>
+        <option value="it">Italiano</option>
+        <option value="uk">Українська</option>
+        <option value="id">Indonesia</option>
+        <option value="fa">فارسی</option>
+      </select>
+      <a class="btn star sm" href="https://github.com/nourddinak/DevToggle" target="_blank" rel="noopener">
+        <svg><use href="#i-star"/></svg><span class="hide-sm" data-i18n="star_btn">Star on GitHub</span><span class="star-count" data-stars>★</span>
+      </a>
+      <a class="btn primary sm" href="https://github.com/nourddinak/DevToggle/releases/latest/download/DevToggle.apk">
+        <svg><use href="#i-download"/></svg><span class="hide-sm" data-i18n="dl_short">Download</span>
+      </a>
+    </div>
+  </div>
+</header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <div class="badge">🔥 Now available for Android 14+</div>
-                <h1 class="hero-title">The Ultimate<br>Power-User Tool.</h1>
-                <p class="hero-subtitle">Instantly flip Developer Options, USB Debugging, and more directly from your notification shade. No root required. Fully open-source.</p>
-                <div class="hero-actions">
-                    <a href="https://github.com/nourddinak/DevToggle/releases" class="btn btn-primary">Download APK</a>
-                    <a href="#features" class="btn btn-secondary">Explore Features</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="mockup-container">
-                    <img src="assets/app_mockup.png" alt="DevToggle App Mockup" class="app-mockup">
-                    <div class="glow-layer"></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="features" class="features-section">
-            <h2 class="section-heading">Everything You Need. <br><span>One Tap Away.</span></h2>
-            
-            <div class="features-grid">
-                <div class="card">
-                    <div class="card-icon">⚡</div>
-                    <h3>Instant Access</h3>
-                    <p>Forget diving through menus. Toggle your most-used developer settings directly from your Quick Settings.</p>
-                </div>
-                
-                <div class="card">
-                    <div class="card-icon">🔗</div>
-                    <h3>Custom Groups</h3>
-                    <p>Turn on Developer Options and USB Debugging simultaneously with a single, programmable Quick Tile.</p>
-                </div>
-                
-                <div class="card">
-                    <div class="card-icon">🛡️</div>
-                    <h3>Privacy First</h3>
-                    <p>DevToggle requires exactly zero internet permissions. It operates 100% locally on your device for total peace of mind.</p>
-                </div>
-                
-                <div class="card">
-                    <div class="card-icon">🎨</div>
-                    <h3>Material You</h3>
-                    <p>A stunning, modern setup application built with native Material Design 3 guidelines that adapts to your theme.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works" class="how-it-works-section">
-            <div class="glass-panel">
-                <h2>Powered by Shizuku</h2>
-                <p>Modern Android prevents normal apps from altering secure system settings. DevToggle uses <strong>Shizuku</strong> to cleanly and temporarily borrow the necessary elevated permissions.</p>
-                <p>Once authorized, DevToggle integrates natively and writes directly to the Android Settings provider for blazing fast, seamless toggles.</p>
-                <a href="https://shizuku.rikka.app/" target="_blank" class="btn btn-secondary">Learn about Shizuku</a>
-            </div>
-        </section>
-
-        <section id="setup" class="setup-section">
-            <h2 class="section-heading">Getting Started <br><span>In 5 Steps</span></h2>
-            <div class="setup-grid">
-                <div class="card">
-                    <div class="step-number">1</div>
-                    <h3>Install Shizuku</h3>
-                    <p>Get it from the Google Play Store or GitHub to handle elevated permissions.</p>
-                </div>
-                <div class="card">
-                    <div class="step-number">2</div>
-                    <h3>Start Shizuku</h3>
-                    <p>Follow the app instructions to start the service via Wireless Debugging.</p>
-                </div>
-                <div class="card">
-                    <div class="step-number">3</div>
-                    <h3>Open DevToggle</h3>
-                    <p>Launch the DevToggle app to begin the configuration process.</p>
-                </div>
-                <div class="card">
-                    <div class="step-number">4</div>
-                    <h3>Grant Permissions</h3>
-                    <p>Tap "Grant permission" to authorize DevToggle within Shizuku safely.</p>
-                </div>
-                <div class="card">
-                    <div class="step-number">5</div>
-                    <h3>Add Tiles</h3>
-                    <p>Edit your notification shade and drag your new tiles into active Quick Settings!</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="testimonials" class="testimonials-section">
-            <h2 class="section-heading">Loved by <br><span>Developers</span></h2>
-            <div class="testimonials-grid">
-                <div class="glass-panel testimonial-card">
-                    <div class="testimonial-rating">★★★★★</div>
-                    <p class="testimonial-quote">"This app is a game-changer! No more digging through the settings app to toggle wireless debugging. Absolutely brilliant."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">A</div>
-                        <div class="author-info">
-                            <h4>Alex Morgan</h4>
-                            <span>Android Developer</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="glass-panel testimonial-card">
-                    <div class="testimonial-rating">★★★★★</div>
-                    <p class="testimonial-quote">"Super clean Material 3 UI and works perfectly with Shizuku. I use the custom group toggle constantly."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">S</div>
-                        <div class="author-info">
-                            <h4>Sarah Lin</h4>
-                            <span>Tech Enthusiast</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="glass-panel testimonial-card">
-                    <div class="testimonial-rating">★★★★★</div>
-                    <p class="testimonial-quote">"Finally, a secure way to manage developer options without rooting my device. DevToggle does exactly what it promises."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">J</div>
-                        <div class="author-info">
-                            <h4>James Patel</h4>
-                            <span>Software Engineer</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="faq" class="faq-section">
-            <h2 class="section-heading">Frequently Asked <br><span>Questions</span></h2>
-            <div class="faq-container">
-                <div class="faq-item glass-panel">
-                    <h3 class="faq-question">Does DevToggle require root access?</h3>
-                    <p class="faq-answer">No, DevToggle does not require a rooted device. It securely leverages Shizuku to obtain the necessary permissions via ADB wireless debugging.</p>
-                </div>
-                <div class="faq-item glass-panel">
-                    <h3 class="faq-question">Is it safe to use Shizuku to manage Android settings?</h3>
-                    <p class="faq-answer">Yes. Shizuku is a widely trusted open-source tool. DevToggle only uses Shizuku once to grant itself the standard Android <code>WRITE_SECURE_SETTINGS</code> permission. It does not run background processes or connect to the internet.</p>
-                </div>
-                <div class="faq-item glass-panel">
-                    <h3 class="faq-question">How do I turn on USB Debugging quickly without going to Settings?</h3>
-                    <p class="faq-answer">Simply install DevToggle, link it with Shizuku, and drag the "USB Debugging" tile into your Quick Settings notification shade. You can now toggle it with a single tap.</p>
-                </div>
-                <div class="faq-item glass-panel">
-                    <h3 class="faq-question">Will this drain my battery?</h3>
-                    <p class="faq-answer">No. DevToggle contains no background services and collects absolutely zero analytics. It only executes exactly when you press the Quick Setting tile.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content">
-            <div class="brand">
-                <img src="assets/logo.png" alt="DevToggle Logo" class="brand-logo" style="width: 24px; height: 24px;">
-                <span class="brand-name" style="font-size: 1.2rem;">DevToggle</span>
-            </div>
-            <p>&copy; 2026 DevToggle Contributors. MIT License.</p>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <a class="chip" data-hero href="https://github.com/nourddinak/DevToggle/releases/latest">
+          <b>NEW</b> <span data-i18n="badge_new">DevToggle 2.0 · Rebuilt &amp; now in 80 languages →</span>
+        </a>
+        <h1 id="title" data-hero><span data-i18n="h1_a">One tap.</span><br><span class="grad" data-i18n="h1_b">Every dev switch.</span></h1>
+        <p class="lead" data-hero data-i18n="hero_lead">Flip Android Developer Options, USB Debugging, and Wireless Debugging independently from Quick Settings, your Home screen widget, or inside the app. Grant permission once — stays active across reboots without root.</p>
+        <div class="cta" data-hero>
+          <a class="btn primary" href="https://github.com/nourddinak/DevToggle/releases/latest/download/DevToggle.apk">
+            <svg><use href="#i-download"/></svg><span data-i18n="dl_cta">Download APK</span>
+          </a>
+          <a class="btn star" href="https://github.com/nourddinak/DevToggle" target="_blank" rel="noopener">
+            <svg><use href="#i-star"/></svg><span data-i18n="star_btn">Star on GitHub</span> <span class="star-count" data-stars>★</span>
+          </a>
         </div>
-    </footer>
+        <div class="meta" data-hero>
+          <span><svg><use href="#i-check"/></svg><span data-i18n="m_free">Free &amp; MIT Open Source</span></span>
+          <span><svg><use href="#i-check"/></svg><span data-i18n="m_noroot">No root</span></span>
+          <span><svg><use href="#i-check"/></svg><span data-i18n="m_noads">Zero ads or tracking</span></span>
+          <span><svg><use href="#i-check"/></svg>80 languages</span>
+        </div>
+      </div>
 
-    <script>
-        // Simple vanilla JS for a subtle scroll reveal effect
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
+      <div class="stage" aria-label="Interactive DevToggle 2.0 preview">
+        <svg class="waves" viewBox="0 0 540 540">
+          <defs><radialGradient id="wg"><stop offset="0" stop-color="#2563EB" stop-opacity=".28"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="270" cy="270" r="260" fill="url(#wg)"/>
+          <g fill="none" stroke="#2563EB" stroke-width="1.5">
+            <circle class="ring" cx="270" cy="270" r="125"/><circle class="ring" cx="270" cy="270" r="180"/><circle class="ring" cx="270" cy="270" r="235"/>
+          </g>
+        </svg>
+        <div class="phone" id="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="s-top" data-screen>DevToggle<i><svg><use href="#i-globe"/></svg><svg><use href="#i-wrench"/></svg><svg><use href="#i-gear"/></svg></i></div>
+            <div class="s-ring" data-screen>
+              <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#222226" stroke-width="11"/><circle id="ringarc" cx="75" cy="75" r="62" fill="none" stroke="#22c55e" stroke-width="11" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="0" transform="rotate(-90 75 75)"/></svg>
+              <div class="in"><div><b id="mockState">On</b><span id="mockCount">3 active</span></div></div>
+            </div>
+            <div class="s-chips" id="mockChips" data-screen>
+              <span class="pill" data-chip="dev">Dev Options</span>
+              <span class="pill" data-chip="usb">USB</span>
+              <span class="pill" data-chip="wifi">Wi-Fi</span>
+            </div>
+            <div class="s-power" id="mockPower" data-screen><svg width="16" height="16"><use href="#i-power"/></svg><span id="mockPowerTxt">Turn off</span></div>
+            <div class="s-panel" data-screen>
+              <div class="s-row" data-toggle="dev"><div class="s-ico"><svg><use href="#i-dev"/></svg></div><b>Developer Options</b><div class="sw"></div></div>
+              <div class="s-row" data-toggle="usb"><div class="s-ico"><svg><use href="#i-usb"/></svg></div><b>USB Debugging</b><div class="sw"></div></div>
+              <div class="s-row" data-toggle="wifi"><div class="s-ico"><svg><use href="#i-wifi"/></svg></div><b>Wireless Debugging</b><div class="sw"></div></div>
+            </div>
+            <div class="s-mini" data-screen>
+              <div><span><svg><use href="#i-grid"/></svg></span>Quick tiles</div>
+              <div><span><svg><use href="#i-widget"/></svg></span>Widget</div>
+            </div>
+          </div>
+        </div>
+        <div class="float f1" data-float><svg><use href="#i-shield"/></svg>Independent switches</div>
+        <div class="float f2" data-float><svg><use href="#i-bolt"/></svg>Survives reboot</div>
+      </div>
+    </div>
+  </section>
 
-        document.querySelectorAll('.card, .glass-panel, .section-heading').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+  <div class="wrap">
+    <div class="stats" data-reveal>
+      <div class="stat"><b>1 tap</b><span>from shade, widget, or app</span></div>
+      <div class="stat"><b><span data-count="80">80</span></b><span>built-in languages</span></div>
+      <div class="stat"><b>0</b><span>ads, trackers, or battery drain</span></div>
+      <div class="stat"><b>1.9 MB</b><span>R8-optimized release APK</span></div>
+    </div>
+  </div>
+
+  <section id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">Why DevToggle</div>
+        <h2 id="why-h">Skip 5 menus.<br>Keep full control.</h2>
+        <p class="sub">Whether you connect ADB twenty times a day or need to hide Developer Options for strict banking and game checks without resetting your debugging switches:</p>
+      </div>
+      <div class="compare">
+        <div class="bar-card" data-reveal>
+          <div class="bar-head">Android Settings menu <span class="tag-pill old">Manual</span></div>
+          <div class="big">5+ <small>screens deep</small></div>
+          <div class="note">Settings &rarr; System &rarr; Developer Options &rarr; scroll &rarr; confirm dialog. Turning off Developer Options resets sub-toggles.</div>
+        </div>
+        <div class="bar-card" data-reveal>
+          <div class="bar-head">DevToggle 2.0 <span class="tag-pill new">Instant</span></div>
+          <div class="big">1 <small>independent tap</small></div>
+          <div class="note">Flip Developer Options, USB Debugging, or Wireless Debugging individually from Quick Settings, your Home widget, or the app.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="star-banner" data-reveal>
+      <div>
+        <h3>Love clean, open-source Android tools?</h3>
+        <p>DevToggle is 100% free, MIT-licensed, and built with zero ads or tracking. Dropping a star on GitHub helps fellow developers discover it.</p>
+      </div>
+      <a class="btn star-solid" href="https://github.com/nourddinak/DevToggle" target="_blank" rel="noopener">
+        <svg width="22" height="22"><use href="#i-star"/></svg>Star DevToggle on GitHub <span class="star-count" data-stars>★</span>
+      </a>
+    </div>
+  </div>
+
+  <section id="features" class="alt" aria-labelledby="feat-h" style="margin-top:96px">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">Features</div>
+        <h2 id="feat-h">Simple on the outside.<br>Surgical underneath.</h2>
+        <p class="sub">Rebuilt in DevToggle 2.0 with Jetpack Compose, Material 3, and zero clutter.</p>
+      </div>
+      <div class="bento">
+        <div class="feat wide hl" data-reveal>
+          <div class="f-ico"><svg><use href="#i-dev"/></svg></div>
+          <h3>Truly independent switches</h3>
+          <p>Turn off Developer Options without disabling USB Debugging or Wireless Debugging. Each toggle writes only its exact global setting key.</p>
+        </div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-grid"/></svg></div><h3>1-tap Quick Tiles</h3><p>Place Developer Options, USB, and Wireless Debugging tiles directly into Quick Settings from the Home screen on Android 13+.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-widget"/></svg></div><h3>Home screen widget</h3><p>Pin the sleek 3-button widget in one tap right from Home. Stays synced in real time with tiles and app switches.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-bolt"/></svg></div><h3>One-time grant</h3><p>Use Shizuku (no PC) or one ADB command. Once granted, <code>WRITE_SECURE_SETTINGS</code> persists permanently across reboots.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-wrench"/></svg></div><h3>Fix it</h3><p>Checks permission status and repairs it in one tap via Shizuku or copies the exact ADB command to your clipboard.</p></div>
+        <div class="feat wide" data-reveal>
+          <div class="f-ico"><svg><use href="#i-globe"/></svg></div>
+          <h3>Speaks 80 languages</h3>
+          <p>Searchable language picker in the setup wizard, Home header, and Settings — including Русский, العربية, Español, Français, Deutsch, 中文, 日本語, 한국어, and full RTL layout.</p>
+          <div class="langmini"><span>English</span><span>Русский</span><span>العربية</span><span>Español</span><span>Français</span><span>Deutsch</span><span>简体中文</span><span>日本語</span><span>한국어</span><span>+71 more</span></div>
+        </div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-moon"/></svg></div><h3>Light &amp; Pure Black</h3><p>Crisp daylight mode and true <code>#000000</code> OLED dark mode with high-contrast status tones.</p></div>
+        <div class="feat" data-reveal><div class="f-ico"><svg><use href="#i-shield"/></svg></div><h3>Lockscreen safe</h3><p>Quick Settings tiles require device unlock before changing developer settings, keeping your phone protected.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">How it works</div>
+        <h2 id="how-h">Ready in 30 seconds</h2>
+        <p class="sub">Set it up once — Shizuku does not even need to keep running afterward.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-line"><i id="flowfill"></i></div>
+        <div class="step" data-step><div class="num"><em>1</em><svg><use href="#i-phone"/></svg></div><h3>Install APK</h3><p>Download <code>DevToggle.apk</code> on Android 8.0 or newer and open the 3-step wizard.</p></div>
+        <div class="step" data-step><div class="num"><em>2</em><svg><use href="#i-shield"/></svg></div><h3>Grant once</h3><p>Tap <b>Grant with Shizuku</b> on your phone, or run the one-line <code>adb shell pm grant</code> command from a PC.</p></div>
+        <div class="step" data-step><div class="num"><em>3</em><svg><use href="#i-grid"/></svg></div><h3>Pin &amp; toggle</h3><p>Tap <b>Quick tiles</b> or <b>Widget</b> on Home to pin your shortcuts and toggle anytime in one tap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages" class="alt" aria-labelledby="lang-h">
+    <div class="wrap center">
+      <div class="kicker">Worldwide · 80 Languages</div>
+      <h2 id="lang-h">DevToggle speaks your language</h2>
+      <p class="sub">All 80 languages are built directly into the 1.9 MB app. Switch anytime from the globe icon, with instant search by native or English name.</p>
+      <div class="lang-search">
+        <input type="search" id="langFilter" placeholder="Search 80 languages (e.g. Russian, Русский, العربية, Español)…" aria-label="Search supported languages">
+      </div>
+      <div class="langs" id="langGrid" data-reveal></div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="center"><div class="kicker">FAQ</div><h2 id="faq-h">Questions &amp; Answers</h2></div>
+      <div class="faq">
+        <details data-reveal><summary>Does DevToggle require root access?<svg><use href="#i-plus"/></svg></summary><p>No. Grant <code>WRITE_SECURE_SETTINGS</code> once via Shizuku (using Android's built-in Wireless Debugging) or via PC ADB, and DevToggle switches settings natively without root.</p></details>
+        <details data-reveal><summary>Does Shizuku need to stay running after setup?<svg><use href="#i-plus"/></svg></summary><p>No. Once DevToggle grants itself <code>WRITE_SECURE_SETTINGS</code>, Android keeps that permission permanently across reboots — even if you stop or uninstall Shizuku.</p></details>
+        <details data-reveal><summary>Will turning off Developer Options turn off USB or Wireless Debugging?<svg><use href="#i-plus"/></svg></summary><p>No. Every toggle in DevToggle 2.0 is independent: turning off Developer Options only changes <code>development_settings_enabled</code> and never touches your USB or Wireless Debugging state.</p></details>
+        <details data-reveal><summary>How do I grant permission from a computer without Shizuku?<svg><use href="#i-plus"/></svg></summary><p>Connect your phone via USB Debugging once and run: <code>adb shell pm grant com.devtoggle.app android.permission.WRITE_SECURE_SETTINGS</code></p></details>
+        <details data-reveal><summary>Does DevToggle drain battery or collect data?<svg><use href="#i-plus"/></svg></summary><p>Zero battery drain and zero telemetry. There is no persistent background service — code executes only when you tap a switch, tile, or widget button.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="margin-top:40px">
+    <div class="final" data-reveal>
+      <svg class="rings" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><circle cx="500" cy="420" r="160"/><circle cx="500" cy="420" r="260"/><circle cx="500" cy="420" r="360"/><circle cx="500" cy="420" r="460"/></g></svg>
+      <h2>Take control in one tap</h2>
+      <p class="sub">Free, MIT open-source, 80 languages, Android 8.0+. Star it on GitHub to support the project.</p>
+      <div class="cta">
+        <a class="btn light" href="https://github.com/nourddinak/DevToggle/releases/latest/download/DevToggle.apk"><svg><use href="#i-download"/></svg>Download APK</a>
+        <a class="btn star" href="https://github.com/nourddinak/DevToggle" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Star on GitHub <span class="star-count" data-stars>★</span></a>
+      </div>
+      <small data-version>Version 2.0.0 · Android 8.0+</small>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="logo" href="#"><img src="assets/logo.png" alt="" width="28" height="28">DevToggle</a>
+        <p>Instant, independent switches for Android Developer Options, USB Debugging, and Wireless Debugging.</p>
+      </div>
+      <div><h4>Product</h4><a href="https://github.com/nourddinak/DevToggle/releases/latest/download/DevToggle.apk">Download APK</a><a href="https://github.com/nourddinak/DevToggle/releases">Releases</a><a href="#features">Features</a><a href="#languages">80 Languages</a></div>
+      <div><h4>Community</h4><a href="https://github.com/nourddinak/DevToggle">Star on GitHub</a><a href="https://github.com/nourddinak/DevToggle/issues">Report an issue</a><a href="https://github.com/nourddinak/DevToggle/pulls">Contribute</a></div>
+      <div><h4>More</h4><a href="https://github.com/nourddinak/DevToggle#readme">README</a><a href="https://github.com/nourddinak/DevToggle/blob/master/LICENSE">MIT License</a><a href="llms.txt">llms.txt</a></div>
+    </div>
+    <div class="fbottom"><span>&copy; DevToggle Contributors · MIT License</span><span>Built for Android developers worldwide.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const LANGUAGES = [
+  ["English","English"],["Русский","Russian"],["العربية","Arabic"],["Español","Spanish"],
+  ["Español (México)","Spanish (MX)"],["Français","French"],["Français (Canada)","French (CA)"],["Deutsch","German"],
+  ["Português (Brasil)","Portuguese (BR)"],["Português (Portugal)","Portuguese (PT)"],["简体中文","Chinese (Simp.)"],["繁體中文","Chinese (Trad.)"],
+  ["繁體中文（香港）","Chinese (HK)"],["日本語","Japanese"],["한국어","Korean"],["हिन्दी","Hindi"],
+  ["Italiano","Italian"],["Türkçe","Turkish"],["Nederlands","Dutch"],["Polski","Polish"],
+  ["Українська","Ukrainian"],["Bahasa Indonesia","Indonesian"],["Tiếng Việt","Vietnamese"],["ไทย","Thai"],
+  ["فارسی","Persian"],["اردو","Urdu"],["বাংলা","Bengali"],["עברית","Hebrew"],
+  ["Ελληνικά","Greek"],["Čeština","Czech"],["Română","Romanian"],["Magyar","Hungarian"],
+  ["Svenska","Swedish"],["Dansk","Danish"],["Suomi","Finnish"],["Norsk","Norwegian"],
+  ["Slovenčina","Slovak"],["Български","Bulgarian"],["Српски","Serbian"],["Hrvatski","Croatian"],
+  ["Slovenščina","Slovenian"],["Lietuvių","Lithuanian"],["Latviešu","Latvian"],["Eesti","Estonian"],
+  ["Català","Catalan"],["Euskara","Basque"],["Galego","Galician"],["Íslenska","Icelandic"],
+  ["Gaeilge","Irish"],["Cymraeg","Welsh"],["Shqip","Albanian"],["Македонски","Macedonian"],
+  ["Bosanski","Bosnian"],["Беларуская","Belarusian"],["Malti","Maltese"],["Bahasa Melayu","Malay"],
+  ["Filipino","Filipino"],["தமிழ்","Tamil"],["తెలుగు","Telugu"],["मराठी","Marathi"],
+  ["ગુજરાતી","Gujarati"],["ಕನ್ನಡ","Kannada"],["മലയാളം","Malayalam"],["ਪੰਜਾਬੀ","Punjabi"],
+  ["नेपाली","Nepali"],["සිංහල","Sinhala"],["မြန်မာ","Burmese"],["ខ្មែរ","Khmer"],
+  ["ລາວ","Lao"],["ქართული","Georgian"],["Հայերեն","Armenian"],["Azərbaycan","Azerbaijani"],
+  ["Қазақша","Kazakh"],["Oʻzbek","Uzbek"],["Монгол","Mongolian"],["Kiswahili","Swahili"],
+  ["አማርኛ","Amharic"],["Afrikaans","Afrikaans"],["isiZulu","Zulu"],["پښتو","Pashto"]
+];
+
+const grid = document.getElementById("langGrid");
+function renderLangs(q = "") {
+  const s = q.trim().toLowerCase();
+  grid.innerHTML = LANGUAGES
+    .filter(([n, e]) => !s || n.toLowerCase().includes(s) || e.toLowerCase().includes(s))
+    .map(([n, e]) => n.toLowerCase() === e.toLowerCase() ? `<span>${n}</span>` : `<span>${n} <small>${e}</small></span>`)
+    .join("");
+}
+renderLangs();
+document.getElementById("langFilter").addEventListener("input", e => renderLangs(e.target.value));
+
+// Interactive phone preview (independent switches!)
+const state = { dev: true, usb: true, wifi: true };
+function syncMock() {
+  const count = (state.dev ? 1 : 0) + (state.usb ? 1 : 0) + (state.wifi ? 1 : 0);
+  document.getElementById("mockState").textContent = state.dev ? "On" : "Off";
+  document.getElementById("mockState").style.color = state.dev ? "#22c55e" : (count ? "#5b9bff" : "#9aa3b2");
+  document.getElementById("mockCount").textContent = count ? `${count} active` : "All off";
+  document.getElementById("mockPowerTxt").textContent = state.dev ? "Turn off" : "Turn on";
+  const arc = document.getElementById("ringarc");
+  arc.setAttribute("stroke", state.dev ? "#22c55e" : (count ? "#5b9bff" : "#222226"));
+  arc.setAttribute("stroke-dashoffset", state.dev ? "0" : (count ? "195" : "390"));
+  document.querySelectorAll("[data-toggle]").forEach(r => r.classList.toggle("off", !state[r.dataset.toggle]));
+  document.querySelectorAll("[data-chip]").forEach(c => c.style.display = state[c.dataset.chip] ? "" : "none");
+}
+document.querySelectorAll("[data-toggle]").forEach(r => r.addEventListener("click", () => {
+  state[r.dataset.toggle] = !state[r.dataset.toggle];
+  syncMock();
+}));
+document.getElementById("mockPower").addEventListener("click", () => {
+  state.dev = !state.dev;
+  syncMock();
+});
+
+// Hero page translations
+const I18N = {
+  en: { nav_why:"Why", nav_feat:"Features", nav_how:"How it works", nav_lang:"80 Languages", star_btn:"Star on GitHub", dl_short:"Download", badge_new:"DevToggle 2.0 · Rebuilt & now in 80 languages →", h1_a:"One tap.", h1_b:"Every dev switch.", hero_lead:"Flip Android Developer Options, USB Debugging, and Wireless Debugging independently from Quick Settings, your Home screen widget, or inside the app. Grant permission once — stays active across reboots without root.", dl_cta:"Download APK", m_free:"Free & MIT Open Source", m_noroot:"No root", m_noads:"Zero ads or tracking" },
+  ru: { nav_why:"Зачем", nav_feat:"Функции", nav_how:"Как работает", nav_lang:"80 языков", star_btn:"Звезда на GitHub", dl_short:"Скачать", badge_new:"DevToggle 2.0 · Полностью обновлён · 80 языков →", h1_a:"Одно касание.", h1_b:"Все переключатели.", hero_lead:"Переключайте «Для разработчиков», отладку по USB и отладку по Wi-Fi независимо друг от друга — из шторки Быстрых настроек, виджета или приложения. Разрешение выдаётся один раз и сохраняется после перезагрузки без root.", dl_cta:"Скачать APK", m_free:"Бесплатно · MIT", m_noroot:"Без root", m_noads:"Без рекламы и слежки" },
+  ar: { rtl:true, nav_why:"لماذا", nav_feat:"المميزات", nav_how:"كيف يعمل", nav_lang:"80 لغة", star_btn:"نجمة على GitHub", dl_short:"تنزيل", badge_new:"DevToggle 2.0 · تصميم جديد و80 لغة ←", h1_a:"لمسة واحدة.", h1_b:"لكل خيارات المطور.", hero_lead:"بدّل خيارات المطور وتصحيح USB والتصحيح اللاسلكي بشكل مستقل من الإعدادات السريعة أو أداة الشاشة أو التطبيق. إذن لمرة واحدة يبقى فعّالًا بعد إعادة التشغيل بدون روت.", dl_cta:"تنزيل APK", m_free:"مجاني ومفتوح المصدر", m_noroot:"بدون روت", m_noads:"بدون إعلانات أو تتبع" },
+  es: { nav_why:"Por qué", nav_feat:"Funciones", nav_how:"Cómo funciona", nav_lang:"80 idiomas", star_btn:"Estrella en GitHub", dl_short:"Descargar", badge_new:"DevToggle 2.0 · Rediseñado y en 80 idiomas →", h1_a:"Un toque.", h1_b:"Cada interruptor dev.", hero_lead:"Activa o desactiva Opciones de desarrollador, Depuración USB e inalámbrica de forma independiente desde Ajustes rápidos, el widget o la app. Sin root.", dl_cta:"Descargar APK", m_free:"Gratis · Código abierto MIT", m_noroot:"Sin root", m_noads:"Sin anuncios ni rastreo" },
+  fr: { nav_why:"Pourquoi", nav_feat:"Fonctions", nav_how:"Fonctionnement", nav_lang:"80 langues", star_btn:"Étoile sur GitHub", dl_short:"Télécharger", badge_new:"DevToggle 2.0 · Refondu et en 80 langues →", h1_a:"Un geste.", h1_b:"Tous vos accès dev.", hero_lead:"Basculez indépendamment les Options développeur, le débogage USB et le débogage sans fil depuis les Réglages rapides, le widget ou l'application. Sans root.", dl_cta:"Télécharger l'APK", m_free:"Gratuit · Open Source MIT", m_noroot:"Sans root", m_noads:"Sans pub ni suivi" },
+  de: { nav_why:"Warum", nav_feat:"Funktionen", nav_how:"So geht's", nav_lang:"80 Sprachen", star_btn:"Stern auf GitHub", dl_short:"Download", badge_new:"DevToggle 2.0 · Neu gebaut & in 80 Sprachen →", h1_a:"Ein Tippen.", h1_b:"Alle Entwickler-Schalter.", hero_lead:"Schalte Entwickleroptionen, USB- und WLAN-Debugging unabhängig voneinander über Schnelleinstellungen, Widget oder App um. Einmalige Einrichtung ohne Root.", dl_cta:"APK herunterladen", m_free:"Kostenlos · MIT Open Source", m_noroot:"Kein Root", m_noads:"Keine Werbung, kein Tracking" },
+  pt: { nav_why:"Por que", nav_feat:"Recursos", nav_how:"Como funciona", nav_lang:"80 idiomas", star_btn:"Estrela no GitHub", dl_short:"Baixar", badge_new:"DevToggle 2.0 · Reconstruído em 80 idiomas →", h1_a:"Um toque.", h1_b:"Todos os atalhos dev.", hero_lead:"Alterne Opções do desenvolvedor, Depuração USB e sem fio de forma independente pelas Configurações rápidas, widget ou app. Sem root.", dl_cta:"Baixar APK", m_free:"Grátis · Open Source MIT", m_noroot:"Sem root", m_noads:"Sem anúncios ou rastreio" },
+  zh: { nav_why:"优势", nav_feat:"功能", nav_how:"使用步骤", nav_lang:"80 种语言", star_btn:"在 GitHub 点星", dl_short:"下载", badge_new:"DevToggle 2.0 · 全新重构，内置 80 种语言 →", h1_a:"一键轻触，", h1_b:"掌控全部开发开关。", hero_lead:"从快捷设置磁贴、桌面小组件或应用内独立切换开发者选项、USB 调试与无线调试。一次性授权，重启依然有效，无需 Root。", dl_cta:"下载 APK", m_free:"免费 · MIT 开源", m_noroot:"免 Root", m_noads:"无广告、无追踪" },
+  ja: { nav_why:"特徴", nav_feat:"機能", nav_how:"使い方", nav_lang:"80言語", star_btn:"GitHub でスター", dl_short:"ダウンロード", badge_new:"DevToggle 2.0 · 80言語対応で刷新 →", h1_a:"ワンタップで、", h1_b:"開発者スイッチを自在に。", hero_lead:"開発者向けオプション、USBデバッグ、ワイヤレスデバッグをクイック設定・ウィジェット・アプリから個別に切り替え。初回のみの権限付与でRoot不要。", dl_cta:"APK をダウンロード", m_free:"無料・MIT オープンソース", m_noroot:"Root 不要", m_noads:"広告・追跡なし" },
+  ko: { nav_why:"이유", nav_feat:"기능", nav_how:"사용법", nav_lang:"80개 언어", star_btn:"GitHub 스타", dl_short:"다운로드", badge_new:"DevToggle 2.0 · 80개 언어로 새롭게 출시 →", h1_a:"단 한 번의 탭.", h1_b:"모든 개발자 스위치.", hero_lead:"빠른 설정 타일, 홈 위젯, 앱에서 개발자 옵션, USB 디버깅, 무선 디버깅을 각각 독립적으로 전환하세요. 루팅 없이 재부팅 후에도 유지됩니다.", dl_cta:"APK 다운로드", m_free:"무료 · MIT 오픈소스", m_noroot:"루팅 불필요", m_noads:"광고·추적 없음" },
+  tr: { nav_why:"Neden", nav_feat:"Özellikler", nav_how:"Nasıl çalışır", nav_lang:"80 Dil", star_btn:"GitHub'da Yıldızla", dl_short:"İndir", badge_new:"DevToggle 2.0 · Yenilendi ve 80 dilde →", h1_a:"Tek dokunuş.", h1_b:"Tüm geliştirici ayarları.", hero_lead:"Geliştirici Seçenekleri, USB ve Kablosuz Hata Ayıklama'yı Hızlı Ayarlar, widget veya uygulamadan birbirinden bağımsız değiştirin. Root gerekmez.", dl_cta:"APK İndir", m_free:"Ücretsiz · MIT Açık Kaynak", m_noroot:"Root yok", m_noads:"Reklam ve izleme yok" },
+  hi: { nav_why:"क्यों", nav_feat:"विशेषताएं", nav_how:"कैसे काम करता है", nav_lang:"80 भाषाएं", star_btn:"GitHub पर स्टार दें", dl_short:"डाउनलोड", badge_new:"DevToggle 2.0 · नया डिज़ाइन और 80 भाषाएं →", h1_a:"एक टैप।", h1_b:"हर डेवलपर स्विच।", hero_lead:"क्विक सेटिंग्स, होम विजेट या ऐप से डेवलपर विकल्प, USB और वायरलेस डीबगिंग को स्वतंत्र रूप से बदलें। बिना रूट, रीस्टार्ट के बाद भी सक्रिय।", dl_cta:"APK डाउनलोड करें", m_free:"मुफ़्त · MIT ओपन सोर्स", m_noroot:"रूट नहीं", m_noads:"विज्ञापन व ट्रैकिंग मुक्त" },
+  it: { nav_why:"Perché", nav_feat:"Funzioni", nav_how:"Come funziona", nav_lang:"80 Lingue", star_btn:"Stella su GitHub", dl_short:"Scarica", badge_new:"DevToggle 2.0 · Ridisegnato in 80 lingue →", h1_a:"Un tocco.", h1_b:"Ogni switch dev.", hero_lead:"Attiva o disattiva Opzioni sviluppatore, Debug USB e wireless in modo indipendente da Impostazioni rapide, widget o app. Senza root.", dl_cta:"Scarica APK", m_free:"Gratis · Open Source MIT", m_noroot:"Senza root", m_noads:"Zero pubblicità o tracciamento" },
+  uk: { nav_why:"Навіщо", nav_feat:"Можливості", nav_how:"Як працює", nav_lang:"80 мов", star_btn:"Зірка на GitHub", dl_short:"Завантажити", badge_new:"DevToggle 2.0 · Оновлений та з 80 мовами →", h1_a:"Один дотик.", h1_b:"Усі перемикачі.", hero_lead:"Перемикайте Параметри розробника, USB та бездротове налагодження незалежно зі шторки, віджета або застосунку. Без root.", dl_cta:"Завантажити APK", m_free:"Безкоштовно · MIT", m_noroot:"Без root", m_noads:"Без реклами й стеження" },
+  id: { nav_why:"Mengapa", nav_feat:"Fitur", nav_how:"Cara kerja", nav_lang:"80 Bahasa", star_btn:"Bintang di GitHub", dl_short:"Unduh", badge_new:"DevToggle 2.0 · Dirancang ulang dalam 80 bahasa →", h1_a:"Satu ketukan.", h1_b:"Semua sakelar dev.", hero_lead:"Aktifkan Opsi Pengembang, Debugging USB, dan Nirkabel secara terpisah dari Setelan Cepat, widget, atau aplikasi. Tanpa root.", dl_cta:"Unduh APK", m_free:"Gratis · Open Source MIT", m_noroot:"Tanpa root", m_noads:"Tanpa iklan & pelacakan" },
+  fa: { rtl:true, nav_why:"چرا", nav_feat:"امکانات", nav_how:"نحوه کار", nav_lang:"80 زبان", star_btn:"ستاره در GitHub", dl_short:"دانلود", badge_new:"DevToggle 2.0 · بازطراحی‌شده با 80 زبان ←", h1_a:"یک لمس.", h1_b:"همه کلیدهای توسعه‌دهنده.", hero_lead:"گزینه‌های توسعه‌دهنده، اشکال‌زدایی USB و بی‌سیم را به‌صورت مستقل از تنظیمات سریع، ویجت یا برنامه تغییر دهید. بدون نیاز به روت.", dl_cta:"دانلود APK", m_free:"رایگان و متن‌باز MIT", m_noroot:"بدون روت", m_noads:"بدون تبلیغ و ردیابی" }
+};
+document.getElementById("pageLang").addEventListener("change", e => {
+  const d = I18N[e.target.value] || I18N.en;
+  document.documentElement.lang = e.target.value;
+  document.documentElement.dir = d.rtl ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+});
+
+// Live GitHub stars and latest version
+const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
+fetch("https://api.github.com/repos/nourddinak/DevToggle")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => document.querySelectorAll("[data-stars]").forEach(el => el.textContent = "★ " + fmt(d.stargazers_count)))
+  .catch(() => {});
+fetch("https://api.github.com/repos/nourddinak/DevToggle/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => document.querySelectorAll("[data-version]").forEach(el => el.textContent = "Version " + d.tag_name.replace(/^v/, "") + " · Android 8.0+"))
+  .catch(() => {});
+
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive: true});
+
+if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.timeline({defaults: {ease: "power3.out"}})
+    .from("[data-hero]", {y: 28, opacity: 0, duration: .8, stagger: .09})
+    .from("#phone", {y: 60, rotate: 3, opacity: 0, duration: 1.05}, .15)
+    .from("[data-screen]", {y: 16, opacity: 0, duration: .45, stagger: .07}, .55)
+    .from("#ringarc", {attr: {"stroke-dashoffset": 390}, duration: 1.3, ease: "power2.out"}, .75)
+    .from("[data-float]", {scale: .7, opacity: 0, duration: .6, stagger: .15, ease: "back.out(2)"}, 1.05);
+
+  gsap.to("#phone", {y: -10, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1});
+  gsap.to("[data-float]", {y: -7, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: .6});
+  gsap.utils.toArray(".ring").forEach((r, i) =>
+    gsap.fromTo(r, {opacity: .65, scale: .85, transformOrigin: "50% 50%"},
+      {opacity: 0, scale: 1.12, duration: 3, repeat: -1, delay: i, ease: "sine.out"}));
+
+  gsap.utils.toArray("[data-reveal]").forEach(el =>
+    gsap.from(el, {y: 34, opacity: 0, duration: .75, ease: "power3.out", scrollTrigger: {trigger: el, start: "top 88%"}}));
+
+  gsap.utils.toArray("[data-count]").forEach(el => {
+    const end = +el.dataset.count, o = {v: 0};
+    gsap.to(o, {v: end, duration: 1.5, ease: "power2.out", scrollTrigger: {trigger: el, start: "top 92%"},
+      onUpdate: () => el.textContent = Math.round(o.v)});
+  });
+
+  gsap.from("[data-step]", {y: 28, opacity: 0, duration: .7, stagger: .18, ease: "power3.out", scrollTrigger: {trigger: ".flow", start: "top 80%"}});
+  gsap.to("#flowfill", {scaleX: 1, duration: 1.3, ease: "power2.inOut", scrollTrigger: {trigger: ".flow", start: "top 80%"}});
+}
+</script>
 </body>
 </html>

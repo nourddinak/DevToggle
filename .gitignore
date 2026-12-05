@@ -14,3 +14,7 @@
 .cxx
 local.properties
 /app/build
+/releases
+*.jks
+*.keystore
+keystore.properties
