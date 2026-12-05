@@ -474,35 +474,35 @@ html:not(.dark) .star-cta-inner {
                 </div>
 
                 <!-- Interactive Quick Settings Grid -->
-                <div class="grid grid-cols-2 gap-2">
-                  <button @click="mock.dev = !mock.dev" class="tactile flex h-[64px] items-center gap-2 rounded-[20px] px-2.5 text-left transition-all" :class="mock.dev ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25' : 'bg-[#191a20] text-zinc-300'">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button @click="mock.dev = !mock.dev" class="tactile flex h-[66px] items-center gap-2.5 rounded-[22px] px-3.5 text-left transition-all" :class="mock.dev ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25' : 'bg-[#191a20] text-zinc-300'">
                     <i data-lucide="code-2" class="h-4 w-4 shrink-0"></i>
                     <div class="min-w-0">
-                      <div class="truncate text-[11px] font-bold">Dev Mode</div>
+                      <div class="truncate text-[11.5px] font-bold">Dev Options</div>
                       <div class="text-[10px] opacity-80" x-text="mock.dev ? 'On' : 'Off'"></div>
                     </div>
                   </button>
 
-                  <button @click="mock.usb = !mock.usb" class="tactile flex h-[64px] items-center gap-2 rounded-[20px] px-2.5 text-left transition-all" :class="mock.usb ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25' : 'bg-[#191a20] text-zinc-300'">
+                  <button @click="mock.usb = !mock.usb" class="tactile flex h-[66px] items-center gap-2.5 rounded-[22px] px-3.5 text-left transition-all" :class="mock.usb ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25' : 'bg-[#191a20] text-zinc-300'">
                     <i data-lucide="usb" class="h-4 w-4 shrink-0"></i>
                     <div class="min-w-0">
-                      <div class="truncate text-[11px] font-bold">USB Debug</div>
+                      <div class="truncate text-[11.5px] font-bold">USB Debug</div>
                       <div class="text-[10px] opacity-80" x-text="mock.usb ? 'On' : 'Off'"></div>
                     </div>
                   </button>
 
-                  <button @click="mock.wifi = !mock.wifi" class="tactile flex h-[64px] items-center gap-2 rounded-[20px] px-2.5 text-left transition-all" :class="mock.wifi ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25' : 'bg-[#191a20] text-zinc-300'">
+                  <button @click="mock.wifi = !mock.wifi" class="tactile flex h-[66px] items-center gap-2.5 rounded-[22px] px-3.5 text-left transition-all" :class="mock.wifi ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25' : 'bg-[#191a20] text-zinc-300'">
                     <i data-lucide="wifi" class="h-4 w-4 shrink-0"></i>
                     <div class="min-w-0">
-                      <div class="truncate text-[11px] font-bold">Wi-Fi ADB</div>
+                      <div class="truncate text-[11.5px] font-bold">Wireless ADB</div>
                       <div class="text-[10px] opacity-80" x-text="mock.wifi ? 'On' : 'Off'"></div>
                     </div>
                   </button>
 
-                  <div class="flex h-[64px] items-center gap-2 rounded-[20px] bg-[#191a20]/60 px-2.5 text-zinc-500">
+                  <div class="flex h-[66px] items-center gap-2.5 rounded-[22px] bg-[#191a20]/60 px-3.5 text-zinc-500">
                     <i data-lucide="bluetooth" class="h-4 w-4 shrink-0"></i>
                     <div class="min-w-0">
-                      <div class="truncate text-[11px] font-semibold">Bluetooth</div>
+                      <div class="truncate text-[11.5px] font-semibold">Bluetooth</div>
                       <div class="text-[10px]">Connected</div>
                     </div>
                   </div>
