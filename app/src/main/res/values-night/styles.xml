@@ -1,0 +1,6 @@
+<resources>
+    <!-- Pure black dark mode. -->
+    <style name="Theme.DevToggle" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#FF000000</item>
+    </style>
+</resources>

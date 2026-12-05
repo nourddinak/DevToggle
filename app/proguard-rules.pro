@@ -1,1 +1,3 @@
-# DevToggle intentionally keeps the Shizuku API surface small.
+# Shizuku: newProcess is reached via reflection.
+-keep class rikka.shizuku.Shizuku { *; }
+-keep class rikka.shizuku.ShizukuRemoteProcess { *; }

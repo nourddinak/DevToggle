@@ -1,0 +1,16 @@
+# DevToggle
+
+> Open-source Android utility to toggle Developer Options, USB Debugging, and Wireless Debugging independently in one tap from Quick Settings, a Home screen widget, or inside the app — without root.
+
+- Repository: https://github.com/nourddinak/DevToggle
+- Website: https://nourddinak.github.io/DevToggle/
+- Latest APK: https://github.com/nourddinak/DevToggle/releases/latest/download/DevToggle.apk
+- License: MIT
+- Platform: Android 8.0+ (API 26+; Wireless Debugging tile requires Android 11+ / API 30+)
+- Languages: 80 built-in languages with per-app language picker and RTL support
+
+## Core Capabilities
+- Independent one-tap switches for `development_settings_enabled` (Developer Options), `adb_enabled` (USB Debugging), and `adb_wifi_enabled` (Wireless Debugging).
+- Three native Android Quick Settings tiles with one-tap placement (`StatusBarManager.requestAddTileService` on Android 13+).
+- Home screen 3-button widget with one-tap launcher pinning (`AppWidgetManager.requestPinAppWidget`).
+- Permanent one-time `WRITE_SECURE_SETTINGS` grant via Shizuku or `adb shell pm grant com.devtoggle.app android.permission.WRITE_SECURE_SETTINGS` — survives reboots without root or background services.
